@@ -1,0 +1,12 @@
+{
+  "schema": "synth.project/v1",
+  "name": "acacia-pycnantha",
+  "brief": "Acacia pycnantha Benth. (Golden Wattle, Australia's National Floral Emblem, Fabaceae) — South-Eastern Australian dry sclerophyll woodland & heath flora ontology, heteroblastic phyllode/pipe-model allometry, rhizobial/myrmecochorous ecology, biocultural Country provenance, and Hypermedia (.hmc) production repository (Work-Packet ECO-WP-09A).",
+  "sources": [
+    "ontology",
+    "source",
+    "dossier"
+  ],
+  "working": "previews",
+  "delivered": "dist"
+}

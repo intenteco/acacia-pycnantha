@@ -1,0 +1,41 @@
+{
+  "schema": "synth.jobs/v1",
+  "items": [
+    {
+      "id": "apyc-taxon-ttl",
+      "kind": "compile",
+      "title": "Acacia pycnantha taxon Turtle -> .q42",
+      "source_path": "eco-intent/acacia-pycnantha/ontology/taxon.ttl",
+      "out_q42": "intenteco-apyc-09a-taxon.q42",
+      "ingest_to_graph": false,
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794987152,
+      "updated_at": 1794987231,
+      "next_run_at": 0,
+      "last_run_at": 1794987231,
+      "last_status": "ok",
+      "last_sha256": "70433f41c05b8b3eff427fd04612ca7d279ffab03d1c9d0201e7f22b6cfd8c31",
+      "last_q42": "dist/taxon.q42",
+      "run_count": 1
+    },
+    {
+      "id": "apyc-index-ttl",
+      "kind": "compile",
+      "title": "Acacia pycnantha index Turtle -> .q42",
+      "source_path": "eco-intent/acacia-pycnantha/ontology/index.ttl",
+      "out_q42": "intenteco-apyc-09a-index.q42",
+      "ingest_to_graph": false,
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794987152,
+      "updated_at": 1794987232,
+      "next_run_at": 0,
+      "last_run_at": 1794987232,
+      "last_status": "ok",
+      "last_sha256": "48e6cbc8e93973a1f23eb7e54a1b23a1e67757430353c5cec319e5abff1c3030",
+      "last_q42": "dist/index.q42",
+      "run_count": 1
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "synth.semantic-bookmarks/v1",
+  "items": [
+    {
+      "id": "apni-name-acacia-pycnantha",
+      "url": "https://id.biodiversity.org.au/name/apni/69415",
+      "kind": "page",
+      "title": "APNI Name — Acacia pycnantha Benth. (69415)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "apni-apc-node-acacia-pycnantha",
+      "url": "https://id.biodiversity.org.au/node/apni/2908866",
+      "kind": "page",
+      "title": "APNI / APC Node — Acacia pycnantha Benth. (2908866)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "apni-apc-taxon-acacia-pycnantha",
+      "url": "https://id.biodiversity.org.au/taxon/apni/51436646",
+      "kind": "page",
+      "title": "APC Taxon Concept — Acacia pycnantha Benth. (51436646)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "ala-acacia-pycnantha",
+      "url": "https://bie.ala.org.au/species/https%3A/id.biodiversity.org.au/node/apni/2908866",
+      "kind": "page",
+      "title": "Atlas of Living Australia (ALA) — Acacia pycnantha",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "ala-api",
+      "url": "https://api.ala.org.au",
+      "kind": "page",
+      "title": "Atlas of Living Australia APIs",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "gbif-acacia-pycnantha",
+      "url": "https://www.gbif.org/species/2978604",
+      "kind": "page",
+      "title": "GBIF Backbone Taxonomy — Acacia pycnantha Benth. (2978604)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "austraits-portal",
+      "url": "https://austraits.org",
+      "kind": "page",
+      "title": "AusTraits Plant Trait Database",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "worldwidewattle-acacia-pycnantha",
+      "url": "https://worldwidewattle.com",
+      "kind": "page",
+      "title": "WorldWideWattle — Australian Acacia Information Portal",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "plantnet-nsw-acacia-pycnantha",
+      "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=sp&name=Acacia~pycnantha&page=nswfl",
+      "kind": "page",
+      "title": "PlantNET NSW Flora Online — Acacia pycnantha",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "vicflora-acacia-pycnantha",
+      "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/20f70d14-0560-467d-a05e-e23eefc93ac6",
+      "kind": "page",
+      "title": "VicFlora — Acacia pycnantha Benth.",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "flora-of-australia-acacia-pycnantha",
+      "url": "https://profiles.ala.org.au/opus/foa/profile/Acacia%20pycnantha",
+      "kind": "page",
+      "title": "Flora of Australia (ABRS) — Acacia pycnantha",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "tern-ontology",
+      "url": "https://w3id.org/tern",
+      "kind": "page",
+      "title": "TERN Ecological Ontology",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    },
+    {
+      "id": "local-contexts-tk-bc",
+      "url": "https://localcontexts.org/labels/traditional-knowledge-labels/",
+      "kind": "page",
+      "title": "Local Contexts Traditional Knowledge (TK) & Biocultural (BC) Labels",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794987152,
+      "updated_at": 1794987152
+    }
+  ]
+}
