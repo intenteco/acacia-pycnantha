@@ -1,0 +1,43 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/acacia-pycnantha>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Acacia pycnantha Benth." ;
+    dwc:vernacularName "Golden Wattle" ;
+    dwc:family "Fabaceae" ;
+    dwc:order "Fabales" ;
+    dwc:taxonConceptID <https://id.biodiversity.org.au/taxon/apni/51436646> ;
+    ecopunk:gbifUsageKey "2978604"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "34195"^^xsd:integer ;
+    ecopunk:domesticationStatus "wild_indigenous" ;
+    ecopunk:fireResponse "soil_seedbank_fire_germinator_n_fixer" ;
+    ecopunk:maxHeightM "6.2"^^xsd:double ;
+    ecopunk:canopyWidthM "4.8"^^xsd:double ;
+    ecopunk:rootDepthM "2.1"^^xsd:double ;
+    ecopunk:leafMassPerAreaGm2 "175.0"^^xsd:double ;
+    ecopunk:leafDryMatterContentMgG "435.0"^^xsd:double ;
+    ecopunk:leafNitrogenMgG "29.5"^^xsd:double ;
+    ecopunk:seedDryMassMg "19.2"^^xsd:double ;
+    prov:wasDerivedFrom <https://doi.org/10.1038/s41597-021-01006-6> , <https://id.biodiversity.org.au/taxon/apni/51436646> .
+
+<https://ecopunk.org/entity/taxa/corvus-coronoides> ecopunk:canPerchOnTaxon <https://ecopunk.org/entity/taxa/acacia-pycnantha> .
+<https://ecopunk.org/entity/taxa/wallabia-bicolor> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/acacia-pycnantha> .
+
+{
+    ?bird ecopunk:canPerchOnTaxon <https://ecopunk.org/entity/taxa/acacia-pycnantha> ;
+          ecopunk:landsOnBough ?tree .
+    ?tree ecopunk:taxon <https://ecopunk.org/entity/taxa/acacia-pycnantha> .
+} => {
+    ?tree ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/acacia-pycnantha#morph_bough_perch_deflection> ;
+          ecopunk:emitsTopic <https://ecopunk.org/topic/bough_perch_impulse> .
+} .
+
+{
+    ?tree ecopunk:taxon <https://ecopunk.org/entity/taxa/acacia-pycnantha> ;
+          ecopunk:plantedOnSlopedTerrain ?cell .
+} => {
+    ?tree ecopunk:enforcesSubterraneanRootBoundaryIK <https://ecopunk.org/entity/taxa/acacia-pycnantha#joint_taproot_tip> .
+} .

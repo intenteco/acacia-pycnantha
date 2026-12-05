@@ -1,395 +1,46 @@
-import "vibe:0.3/nquin" as nquin;
 import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// Acacia pycnantha Benth. (Golden Wattle — Australia's National Floral Emblem)
-// Runtime Ontogeny, Spring Golden-Capitula & Myrmecochorous Pod Dehiscence Aura,
-// Multi-Order Rhizosphere EMF/Chemical Exudate Environmental-Pressure Coupling,
-// Wind Harmonics & Post-Fire Soil-Seedbank Heat-Scarification Actuation Script
-// Work-Packet: ECO-WP-09B (r4) | Reference: ontology/taxon.ttl (InstanceState64, PO:* organs, TREE-07/TREE-08)
-
-let actuation_parity = nquin.wire.compute_wire_parity([65, 112, 121, 99, 65]);
-
-pure fn clamp01(x: f64) -> f64 {
-    if x < 0.0 { return 0.0; }
-    if x > 1.0 { return 1.0; }
+// Acacia pycnantha Benth. (Golden Wattle) — Sloped-Terrain Root IK, Wind Sway, Arboreal Perch & Harvest
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
     return x;
 }
 
-pure fn lerp(a: f64, b: f64, t: f64) -> f64 {
-    return a + (b - a) * clamp01(t);
-}
-
-// Ontogenetic regime classification from InstanceState64.ontogenetic_age_norm [0.00..1.00]
-pure fn classify_ontogenetic_stage(age_norm: f64) -> string {
-    let a = clamp01(age_norm);
-    if a < 0.12 { return "bipinnate_seedling"; }
-    if a < 0.35 { return "phyllode_sapling"; }
-    if a < 0.80 { return "flowering_adult_shrub_tree"; }
-    return "senescent_pod_bearing_veteran";
-}
-
-// Allometric evaluator for height (m, 3.0-10.0 around 6.5 nominal), DBH (m, 0.08-0.35),
-// crown & root-plate radius (m, 2.8-3.8 m in mature individuals), heteroblastic transition,
-// Bradyrhizobium root nodulation, mycorrhizal network density, and condensed tannin bark (30-45%).
-pure fn evaluate_ontogeny(
-    age_norm: f64,
-    height_scale: f64,
-    site_vigor: f64,
-    drought_phyllode_angle: f64
-) {
-    let a = clamp01(age_norm);
-    let h_scale = 0.46 + 1.08 * clamp01((height_scale - 0.46) / 1.08);
-    let vigor = 0.40 + 0.80 * clamp01((site_vigor - 0.40) / 0.80);
-    let d_angle = clamp01(drought_phyllode_angle);
-    let stage = classify_ontogenetic_stage(a);
-
-    let height_m = if a < 0.12 {
-        lerp(0.05, 0.55, a / 0.12)
-    } else if a < 0.35 {
-        lerp(0.55, 3.0, (a - 0.12) / 0.23)
-    } else if a < 0.80 {
-        lerp(3.0, 7.2, (a - 0.35) / 0.45)
-    } else {
-        lerp(6.8, 9.6, (a - 0.80) / 0.20)
-    };
-
-    let dbh_m = if a < 0.12 {
-        lerp(0.005, 0.025, a / 0.12)
-    } else if a < 0.35 {
-        lerp(0.025, 0.095, (a - 0.12) / 0.23)
-    } else if a < 0.80 {
-        lerp(0.095, 0.28, (a - 0.35) / 0.45)
-    } else {
-        lerp(0.24, 0.35, (a - 0.80) / 0.20)
-    };
-
-    let crown_radius_m = if a < 0.12 {
-        lerp(0.08, 0.35, a / 0.12)
-    } else if a < 0.35 {
-        lerp(0.35, 1.45, (a - 0.12) / 0.23)
-    } else if a < 0.80 {
-        lerp(1.45, 3.10, (a - 0.35) / 0.45)
-    } else {
-        lerp(2.70, 3.45, (a - 0.80) / 0.20)
-    };
-
-    let root_plate_radius_m = if a < 0.12 {
-        lerp(0.12, 0.55, a / 0.12)
-    } else if a < 0.35 {
-        lerp(0.55, 1.85, (a - 0.12) / 0.23)
-    } else if a < 0.80 {
-        lerp(1.85, 3.65, (a - 0.35) / 0.45)
-    } else {
-        lerp(3.20, 3.85, (a - 0.80) / 0.20)
-    };
-
-    let taproot_depth_m = if a < 0.12 {
-        lerp(0.20, 0.75, a / 0.12)
-    } else if a < 0.35 {
-        lerp(0.75, 1.65, (a - 0.12) / 0.23)
-    } else {
-        lerp(1.65, 2.45, (a - 0.35) / 0.65)
-    };
-
-    let juvenile_bipinnate_weight = if a < 0.12 {
-        1.0
-    } else if a < 0.35 {
-        lerp(0.85, 0.12, (a - 0.12) / 0.23)
-    } else if a < 0.80 {
-        0.05
-    } else {
-        0.02
-    };
-
-    let adult_phyllode_weight = if a < 0.12 {
-        lerp(0.0, 0.20, a / 0.12)
-    } else if a < 0.35 {
-        lerp(0.20, 0.92, (a - 0.12) / 0.23)
-    } else if a < 0.80 {
-        lerp(0.95, 1.00, (a - 0.35) / 0.45) * (1.0 - 0.28 * d_angle)
-    } else {
-        lerp(0.92, 0.72, (a - 0.80) / 0.20) * (1.0 - 0.28 * d_angle)
-    };
-
-    let bradyrhizobium_nodulation_factor = if a < 0.12 {
-        lerp(0.35, 0.85, a / 0.12) * vigor
-    } else if a < 0.80 {
-        lerp(0.85, 1.00, (a - 0.12) / 0.68) * vigor
-    } else {
-        0.78 * vigor
-    };
-
-    let mycorrhizal_network_density = if a < 0.12 {
-        lerp(0.25, 0.65, a / 0.12) * vigor
-    } else if a < 0.80 {
-        lerp(0.65, 1.00, (a - 0.12) / 0.68) * vigor
-    } else {
-        0.86 * vigor
-    };
-
-    let extrafloral_nectary_activity = if a < 0.12 {
-        0.05
-    } else if a < 0.35 {
-        lerp(0.25, 0.85, (a - 0.12) / 0.23)
-    } else {
-        lerp(0.85, 1.0, (a - 0.35) / 0.65) * (1.0 - 0.35 * d_angle)
-    };
-
+pure fn on_spawn(terrain_y_collar: f64, terrain_slope_x: f64, bedrock_depth_m: f64) {
+    let max_d = clamp(bedrock_depth_m - 0.12, 0.35, 2.52);
+    let east_ground = terrain_y_collar + terrain_slope_x * 1.344;
+    let west_ground = terrain_y_collar - terrain_slope_x * 1.344;
     return {
-        stage: stage,
-        age_norm: a,
-        height_m: height_m * h_scale,
-        dbh_m: dbh_m * (0.85 + 0.15 * clamp01(site_vigor)),
-        crown_radius_m: crown_radius_m * (0.78 + 0.22 * vigor),
-        root_plate_radius_m: root_plate_radius_m * (0.82 + 0.18 * vigor),
-        taproot_depth_m: taproot_depth_m * (0.85 + 0.15 * h_scale),
-        juvenile_bipinnate_weight: juvenile_bipinnate_weight,
-        adult_phyllode_weight: adult_phyllode_weight,
-        bradyrhizobium_nodulation_factor: bradyrhizobium_nodulation_factor,
-        mycorrhizal_network_density: mycorrhizal_network_density,
-        extrafloral_nectary_activity: extrafloral_nectary_activity,
-        drought_phyllode_pendulous_bias_rad: 0.38 * d_angle,
-        bark_condensed_tannin_pct: 37.5,
-        pipe_model_exponent: 2.49
+        joint_root_collar_y: terrain_y_collar,
+        joint_taproot_mid_y: terrain_y_collar - max_d * 0.48,
+        joint_taproot_tip_y: terrain_y_collar - max_d,
+        joint_lateral_root_e_y: east_ground - clamp(0.672, 0.12, max_d * 0.65),
+        joint_lateral_root_w_y: west_ground - clamp(0.672, 0.12, max_d * 0.65)
     };
 }
 
-// Seasonal golden-capitula bloom & myrmecochorous elaiosome pod dehiscence phenology
-// (strictly separated from InstanceState64 stress/damage states, per TREE-07).
-pure fn evaluate_golden_bloom_phenology(
-    day_of_year: f64,
-    ontogenetic_age_norm: f64,
-    site_vigor: f64
-) {
+pure fn on_tick(wind_speed_ms: f64, time_s: f64, perch_load_kg: f64, browsed_ratio: f64) {
     let two_pi = 6.283185307179586;
-    let a = clamp01(ontogenetic_age_norm);
-    let vigor = clamp01(site_vigor);
-    let maturity_gate = if a < 0.22 { 0.0 } else if a < 0.35 { lerp(0.0, 0.55, (a - 0.22) / 0.13) } else { 1.0 };
-
-    let bloom_phase_rad = two_pi * ((day_of_year - 258.0) / 365.0);
-    let pod_phase_rad = two_pi * ((day_of_year - 12.0) / 365.0);
-
-    let capitula_bloom_intensity = maturity_gate * clamp01(0.45 + 0.62 * math.cos(bloom_phase_rad)) * (0.55 + 0.45 * vigor);
-    let raceme_bud_intensity = maturity_gate * clamp01(0.45 + 0.55 * math.cos(bloom_phase_rad + 0.95));
-    let pod_dehiscence_intensity = maturity_gate * clamp01(0.42 + 0.58 * math.cos(pod_phase_rad)) * (0.60 + 0.40 * vigor);
-
-    let phenophase = if capitula_bloom_intensity >= 0.55 {
-        "spring_golden_capitula_anthesis"
-    } else if pod_dehiscence_intensity >= 0.55 {
-        "myrmecochorous_elaiosome_pod_dehiscence"
-    } else if raceme_bud_intensity >= 0.45 {
-        "winter_axillary_raceme_bud_swelling"
-    } else {
-        "vegetative_phyllode_and_nectary_maintenance"
-    };
-
+    let w = clamp(wind_speed_ms / 18.0, 0.0, 1.0);
+    let f0 = 0.68;
     return {
-        phenophase: phenophase,
-        capitula_bloom_intensity: capitula_bloom_intensity,
-        raceme_bud_intensity: raceme_bud_intensity,
-        pod_dehiscence_intensity: pod_dehiscence_intensity,
-        aura: {
-            channel: "eco.apyc.golden_bloom_and_myrmecochory",
-            golden_canopy_luminance: 0.98 * capitula_bloom_intensity,
-            fragrant_pollen_plume: 0.92 * capitula_bloom_intensity,
-            extrafloral_nectary_ant_guard: maturity_gate * (0.35 + 0.65 * vigor),
-            elaiosome_ant_dispersal_flux: pod_dehiscence_intensity * (0.50 + 0.50 * vigor)
-        }
+        bough_sway_rad: w * 0.16 * math.sin(two_pi * f0 * time_s),
+        foliar_spray_flutter_rad: w * 0.24 * math.sin(two_pi * (f0 * 3.4) * time_s + 0.6),
+        morph_bough_perch_deflection: clamp(perch_load_kg / 8.0, 0.0, 1.0),
+        morph_browsed_or_harvested_canopy: clamp(browsed_ratio, 0.0, 1.0)
     };
 }
 
-// Rhizosphere EMF Waveguide, N/P/Flavonoid Exudate Chemistry & Environmental-Pressure Coupling:
-// Couples the 5-order root graph + mycorrhizal hyphal network + Bradyrhizobium nodules to:
-//   1. Bio-electric action-potential EMF spikes (0.1 - 50 Hz waveguide band)
-//   2. Fixed N2 / mycorrhizal P / flavonoid exudate chemistry
-//   3. Wind anchorage, drought hydraulic redistribution, and post-fire soil nutrient mobilization
-pure fn evaluate_rhizosphere_pressure_coupling(
-    wind_speed_ms: f64,
-    drought_phyllode_angle: f64,
-    fire_seedbank_scarification_pulse: f64,
-    site_vigor: f64,
-    time_s: f64
-) {
-    let two_pi = 6.283185307179586;
-    let d_stress = clamp01(drought_phyllode_angle);
-    let f_pulse = clamp01(fire_seedbank_scarification_pulse);
-    let vigor = clamp01(site_vigor);
-    let wind_norm = clamp01(wind_speed_ms / 18.0);
-
-    // 0.1 - 50 Hz bio-electric rhizosphere EMF spike spectrum:
-    // - 1.8 Hz hydraulic turgor wave
-    // - 12.5 Hz Bradyrhizobium nod-factor / flavonoid signaling carrier
-    // - 34.0 Hz mycelial network environmental-stress action-potential spike
-    let hydraulic_wave = 0.5 + 0.5 * math.sin(two_pi * 1.8 * time_s);
-    let nod_signal_wave = 0.5 + 0.5 * math.sin(two_pi * 12.5 * time_s + 0.4);
-    let mycelial_spike_wave = 0.5 + 0.5 * math.sin(two_pi * 34.0 * time_s + 1.1);
-    let bioelectric_potential_mv = -92.0 - 24.0 * d_stress * mycelial_spike_wave - 14.0 * wind_norm * hydraulic_wave;
-
-    // Chemical exudate & symbiotic nutrient fluxes
-    let n_fixation_mg_per_day = (180.0 + 240.0 * vigor) * (1.0 - 0.35 * d_stress) * (0.85 + 0.15 * nod_signal_wave);
-    let p_mycorrhizal_uptake_mg_per_day = (42.0 + 68.0 * vigor) * (1.0 + 0.25 * d_stress) * (0.80 + 0.20 * mycelial_spike_wave);
-    let flavonoid_exudate_flux = 0.35 + 0.45 * vigor + 0.20 * f_pulse;
-
-    // Environmental-pressure resilience coupling:
-    // - Wind anchorage safety factor from 8 lateral roots + 12 vertical sinkers + 2.4 m taproot
-    let root_anchorage_safety_factor = (3.4 + 0.8 * vigor) / (1.0 + 0.65 * wind_norm);
-    // - Drought hydraulic redistribution (hydraulic lift from 2.4 m taproot & sinkers to shallow feeder roots)
-    let hydraulic_lift_ml_per_hr = (120.0 + 540.0 * d_stress) * vigor * (0.85 + 0.15 * hydraulic_wave);
-    // - Post-fire soil nutrient & mycelial pulse mobilization
-    let post_fire_mycelial_nutrient_surge = clamp01(0.15 + 0.85 * f_pulse) * vigor;
-
+pure fn summarize_observation(canopy_lai: f64, fruit_load_kg: f64, soil_moisture: f64) {
     return {
-        emf_band_hz: [1.8, 12.5, 34.0],
-        bioelectric_potential_mv: bioelectric_potential_mv,
-        n_fixation_mg_per_day: n_fixation_mg_per_day,
-        p_mycorrhizal_uptake_mg_per_day: p_mycorrhizal_uptake_mg_per_day,
-        flavonoid_exudate_flux: flavonoid_exudate_flux,
-        root_anchorage_safety_factor: root_anchorage_safety_factor,
-        hydraulic_lift_ml_per_hr: hydraulic_lift_ml_per_hr,
-        post_fire_mycelial_nutrient_surge: post_fire_mycelial_nutrient_surge,
-        aura: {
-            channel: "eco.apyc.rhizosphere_emf_chemistry",
-            mycorrhizal_hyphal_conductance: 0.72 + 0.28 * vigor,
-            rhizobial_leghemoglobin_activity: (1.0 - 0.30 * d_stress) * vigor,
-            bioelectric_stress_relay_mv: bioelectric_potential_mv
-        }
+        taxon_iri: "https://ecopunk.org/entity/taxa/acacia-pycnantha",
+        domestication_status: "wild_indigenous",
+        canopy_lai: canopy_lai,
+        fruit_load_kg: fruit_load_kg,
+        soil_moisture: soil_moisture
     };
 }
 
-// Hierarchical biomechanical wind harmonics (E = 11.8 GPa, rho = 720 kg/m3)
-pure fn evaluate_wind_harmonics(wind_speed_ms: f64, wind_bias: f64, time_s: f64) {
-    let two_pi = 6.283185307179586;
-    let w = clamp01(wind_speed_ms / 16.0);
-    let gust_envelope = 0.66 + 0.34 * (0.5 + 0.5 * math.sin(two_pi * 0.22 * time_s));
-    let load = (wind_speed_ms / 11.0) * (0.6 + 0.4 * clamp01(wind_bias)) * gust_envelope;
-    let branch_sway = w * (0.38 * math.sin(two_pi * 0.48 * time_s) + 0.11 * math.sin(two_pi * 0.88 * time_s + 0.3));
-    let raceme_flutter = w * (0.20 * math.sin(two_pi * 4.4 * time_s + 0.8) + 0.07 * math.cos(two_pi * 5.6 * time_s));
-    return {
-        trunk_sway_hz: 0.24,
-        co_dominant_stem_hz: 0.38,
-        primary_bough_hz: 0.52,
-        pruinose_branchlet_hz: 1.65,
-        phyllode_and_raceme_flutter_hz: 4.40,
-        trunk_deflection_rad: 0.018 * load,
-        bough_amplitude_rad: 0.075 * load + 0.18 * branch_sway,
-        branchlet_amplitude_rad: 0.18 * load,
-        phyllode_flutter_amplitude_rad: 0.36 * load + 0.45 * raceme_flutter,
-        damping_ratio: 0.16,
-        time_s: time_s
-    };
-}
-
-// Post-fire obligate-seeder soil-seedbank heat-scarification germination pulse (P50 = -4.2 MPa)
-pure fn step_seedbank_scarification_cycle(
-    fire_seedbank_scarification_pulse: f64,
-    post_fire_recruitment_factor: f64,
-    days_post_fire: f64,
-    xylem_water_potential_mpa: f64
-) {
-    let fire_pulse = clamp01(fire_seedbank_scarification_pulse);
-    let recruit = clamp01(post_fire_recruitment_factor);
-    let cavitation_risk = xylem_water_potential_mpa <= -4.2;
-
-    let state = if fire_pulse < 0.12 {
-        "dormant_hard_coated_soil_seedbank"
-    } else if days_post_fire < 10.0 {
-        "thermal_testa_scarification_pulse"
-    } else if days_post_fire < 75.0 {
-        "post_fire_bipinnate_seedling_flush"
-    } else {
-        "rhizobial_nodulation_and_phyllode_establishment"
-    };
-
-    let scarification_fraction = if fire_pulse < 0.12 {
-        0.02
-    } else {
-        clamp01(lerp(0.35, 0.96, fire_pulse))
-    };
-
-    let seedling_density_per_m2 = if fire_pulse < 0.12 {
-        0.4
-    } else if days_post_fire < 30.0 {
-        lerp(4.0, 48.0, days_post_fire / 30.0) * scarification_fraction * (0.5 + 0.5 * recruit)
-    } else {
-        lerp(48.0, 14.0, clamp01((days_post_fire - 30.0) / 180.0)) * (0.5 + 0.5 * recruit)
-    };
-
-    return {
-        state: state,
-        scarification_fraction: scarification_fraction,
-        seedling_density_per_m2: seedling_density_per_m2,
-        xylem_cavitation_risk: cavitation_risk,
-        pulse: {
-            channel: "eco.apyc.seedbank_heat_scarification",
-            event: state,
-            heat_scarification_active: fire_pulse >= 0.12,
-            synchronous_recruitment_active: days_post_fire >= 10.0 && fire_pulse >= 0.12
-        },
-        aura: {
-            soil_seedbank_activation_glow: fire_pulse * scarification_fraction,
-            post_fire_ashbed_nitrogen_fixation: clamp01(days_post_fire / 90.0) * recruit
-        }
-    };
-}
-
-let default_instance_state64 = {
-    seed: 20261118,
-    ontogenetic_age_norm: 0.64,
-    height_scale: 1.05,
-    site_vigor: 0.94,
-    wind_bias: 0.32,
-    drought_phyllode_angle: 0.08,
-    fire_seedbank_scarification_pulse: 0.78,
-    post_fire_recruitment_factor: 0.88
-};
-
-let adult_ontogeny = evaluate_ontogeny(
-    default_instance_state64.ontogenetic_age_norm,
-    default_instance_state64.height_scale,
-    default_instance_state64.site_vigor,
-    default_instance_state64.drought_phyllode_angle
-);
-let spring_golden_bloom = evaluate_golden_bloom_phenology(
-    258.0,
-    default_instance_state64.ontogenetic_age_norm,
-    default_instance_state64.site_vigor
-);
-let summer_pod_dehiscence = evaluate_golden_bloom_phenology(
-    12.0,
-    default_instance_state64.ontogenetic_age_norm,
-    default_instance_state64.site_vigor
-);
-let rhizosphere_coupling = evaluate_rhizosphere_pressure_coupling(
-    5.8,
-    default_instance_state64.drought_phyllode_angle,
-    default_instance_state64.fire_seedbank_scarification_pulse,
-    default_instance_state64.site_vigor,
-    1.25
-);
-let wattle_wind = evaluate_wind_harmonics(5.8, default_instance_state64.wind_bias, 1.25);
-let seedbank_pulse = step_seedbank_scarification_cycle(
-    default_instance_state64.fire_seedbank_scarification_pulse,
-    default_instance_state64.post_fire_recruitment_factor,
-    36.0,
-    -1.9
-);
-
-let xpbd_tick = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
-    bodies: [
-        { id: "root_plate_anchor", position: [0.0, -0.15, 0.0], velocity: [0.0, 0.0, 0.0], radius: 1.85, inv_mass: 0.0 },
-        { id: "primary_bough_sway", position: [1.95, 4.45, 0.85], velocity: [wattle_wind.bough_amplitude_rad, 0.02, -0.08], radius: 0.06, inv_mass: 0.55 },
-        { id: "phyllode_raceme_flutter", position: [2.25, 5.95, 0.90], velocity: [wattle_wind.phyllode_flutter_amplitude_rad, -0.03, 0.12], radius: 0.32, inv_mass: 1.10 }
-    ],
-    area_override: {
-        bounds_min: [-5.5, -3.0, -5.5],
-        bounds_max: [5.5, 9.0, 5.5],
-        gravity: [0.0, -9.81, 0.0],
-        linear_damping: 0.16,
-        wind: [4.8, 0.25, -1.8]
-    },
-    dt: 0.015625,
-    steps: 4,
-    substeps: 4,
-    ground_y: 0.0
-});
+let sample = on_tick(7.5, 1.4, 1.2, 0.1);
